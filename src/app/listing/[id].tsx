@@ -2,17 +2,14 @@
 // that supports both real-time reservation and Graceful Offline Queue fallback.
 
 import React, { useState } from 'react';
-import {
-  Alert,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useLocalSearchParams } from 'expo-router';
 
 import { NetworkStatusBar } from '../../components/NetworkStatusBar';
+import { AnimatedButton } from '../../components/Animated/AnimatedButton';
+import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
 import { saveReportJson } from '../../services/fileStorage';
 import { cacheListings, enqueueOfflineAction } from '../../services/offlineCache';
 import { useAppStore } from '../../store/useAppStore';
@@ -21,6 +18,7 @@ import { formatDistanceKm } from '../../utils/geo';
 export default function ListingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { isTablet, horizontalPadding } = useResponsiveLayout();
 
   const listing = useAppStore((s) => s.listings.find((l) => l.id === id));
   const connectionStatus = useAppStore((s) => s.connectionStatus);
@@ -30,9 +28,9 @@ export default function ListingDetailScreen() {
 
   if (!listing) {
     return (
-      <View style={styles.center}>
+      <SafeAreaView style={styles.center} edges={['bottom']}>
         <Text style={styles.missing}>Listing not found.</Text>
-      </View>
+      </SafeAreaView>
     );
   }
 
@@ -94,11 +92,12 @@ export default function ListingDetailScreen() {
   };
 
   return (
-    <View style={styles.wrapper}>
+    <SafeAreaView style={styles.wrapper} edges={['bottom']}>
       <NetworkStatusBar />
 
-      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{listing.title}</Text>
+      <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingHorizontal: horizontalPadding, maxWidth: isTablet ? 900 : 720, alignSelf: 'center', width: '100%' }]} keyboardShouldPersistTaps="handled">
+        <Animated.View entering={FadeInDown.duration(320)}>
+          <Text style={styles.title}>{listing.title}</Text>
         <Text style={styles.distance}>
           {formatDistanceKm(listing.distanceKm)} away
         </Text>
@@ -123,24 +122,16 @@ export default function ListingDetailScreen() {
           </View>
         )}
 
-        <Pressable
-          style={[
-            styles.button,
-            (listing.status !== 'available' || isSubmitting) && styles.buttonDisabled,
-          ]}
+        <AnimatedButton
+          label={isSubmitting ? 'Processing reservation…' : listing.status === 'available' ? (isConnected ? 'Reserve pickup' : 'Reserve pickup · Offline queue') : 'No longer available'}
           onPress={reserve}
           disabled={listing.status !== 'available' || isSubmitting}
-        >
-          <Text style={styles.buttonText}>
-            {listing.status === 'available'
-              ? isConnected
-                ? 'Reserve pickup'
-                : 'Reserve pickup (Offline Queue)'
-              : 'No longer available'}
-          </Text>
-        </Pressable>
+          style={styles.button}
+          accessibilityHint="Reserves this surplus food listing"
+        />
+        </Animated.View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -154,20 +145,20 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  wrapper: { flex: 1, backgroundColor: '#F5F5F5' },
+  wrapper: { flex: 1, backgroundColor: '#F4F7F3' },
   container: { flex: 1 },
-  content: { padding: 16 },
+  content: { paddingTop: 18, paddingBottom: 28 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   missing: { color: '#757575' },
-  title: { fontSize: 20, fontWeight: '800', color: '#212121' },
+  title: { fontSize: 25, fontWeight: '900', color: '#183D1C' },
   distance: { fontSize: 14, color: '#2E7D32', fontWeight: '600', marginTop: 4 },
   card: {
     backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
+    borderRadius: 18,
+    padding: 18,
     marginTop: 16,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E3EBE2',
   },
   row: {
     flexDirection: 'row',
@@ -192,13 +183,5 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     fontWeight: '500',
   },
-  button: {
-    marginTop: 16,
-    backgroundColor: '#1B5E20',
-    borderRadius: 12,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  buttonDisabled: { backgroundColor: '#BDBDBD' },
-  buttonText: { color: '#fff', fontWeight: '700', fontSize: 15 },
+  button: { marginTop: 18 },
 });
