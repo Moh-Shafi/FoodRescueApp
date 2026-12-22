@@ -123,6 +123,25 @@ class RealtimeSyncService {
         break;
       }
 
+      case 'LISTING_UPDATED': {
+        const { listingId, title, ...patch } = event.payload as { listingId: string; title?: string } & Partial<FoodListing>;
+        const { status } = patch;
+        if (status) store.updateListingStatus(listingId, status);
+        store.setActiveNotification(`🔄 Listing updated remotely: "${title ?? listingId}"`);
+        notify('listing', 'Listing updated', `"${title ?? listingId}" changed on the server`);
+        cacheListings(useAppStore.getState().listings);
+        break;
+      }
+
+      case 'LISTING_REMOVED': {
+        const { listingId, title } = event.payload as { listingId: string; title?: string };
+        store.removeListing(listingId);
+        store.setActiveNotification(`🗑️ Listing removed remotely: "${title ?? listingId}"`);
+        notify('listing', 'Listing removed', `"${title ?? listingId}" was taken down`);
+        cacheListings(useAppStore.getState().listings);
+        break;
+      }
+
       case 'OFFLINE_SYNC': {
         store.setActiveNotification('🔄 Offline queue successfully synced to server');
         notify('sync', 'Offline queue synced', event.message ?? 'Queued actions were synchronized to the server');
@@ -132,6 +151,53 @@ class RealtimeSyncService {
       default:
         break;
     }
+  }
+
+  // ==========================================
+  // Remote server bridge (used by remoteSync)
+  // ==========================================
+
+  /** Push an event through the normal pipeline (store + notify + cache). */
+  public emit(event: RealtimeEvent) {
+    this.eventSubject.next(event);
+  }
+
+  /** Apply a remote event to the store WITHOUT notifying the user. */
+  public applySilent(event: RealtimeEvent) {
+    const store = useAppStore.getState();
+    const payload = event.payload as { id?: string; listingId?: string; status?: string } | undefined;
+    const id = payload?.id ?? payload?.listingId;
+    if (!id) return;
+    if (event.type === 'LISTING_CREATED') {
+      const listing = payload as FoodListing;
+      if (listing.id && listing.title) store.addListing(listing);
+    } else if (event.type === 'LISTING_UPDATED') {
+      const existing = store.listings.find((l) => l.id === id);
+      if (existing && payload) {
+        const { listingId: _drop, ...patch } = payload;
+        store.addListing({ ...existing, ...patch, id } as FoodListing);
+      } else if (payload?.status) {
+        store.updateListingStatus(id, payload.status as FoodListing['status']);
+      }
+    } else if (event.type === 'LISTING_REMOVED') {
+      store.removeListing(id);
+    }
+    void cacheListings(useAppStore.getState().listings);
+  }
+
+  /** Replace the inventory with the server's snapshot (server = source of truth). */
+  public applySnapshot(listings: FoodListing[]) {
+    const store = useAppStore.getState();
+    const localById = new Map(store.listings.map((l) => [l.id, l]));
+    const merged = listings.map((l) => {
+      const local = localById.get(l.id);
+      // Keep locally-added fields the server may not know (e.g. computed distanceKm is fine).
+      return local ? { ...local, ...l } : l;
+    });
+    // Preserve listings that exist only locally (created before server connected).
+    const extras = store.listings.filter((l) => l.id && !listings.some((s) => s.id === l.id));
+    store.setListings([...merged, ...extras]);
+    void cacheListings(useAppStore.getState().listings);
   }
 
   /**
@@ -147,7 +213,7 @@ class RealtimeSyncService {
       const c = cachedById.get(l.id);
       return c ? { ...l, status: c.status } : l;
     });
-    const extras = (cached ?? []).filter((c) => !initialListings.some((l) => l.id === c.id));
+    const extras = (cached ?? []).filter((c) => c.id && !initialListings.some((l) => l.id === c.id));
     const all = [...merged, ...extras];
     useAppStore.getState().setListings(all);
     await cacheListings(all);

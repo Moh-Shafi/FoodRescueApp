@@ -82,6 +82,7 @@ export function timeLeftLabel(iso: string): { label: string; urgent: boolean; ex
 /** Deterministic pseudo-rating (4.3–4.9) so every listing looks rated. */
 export function ratingFor(id: string): number {
   let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  const key = id ?? '';
+  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   return Math.round((4.3 + (hash % 6) / 10) * 10) / 10;
 }

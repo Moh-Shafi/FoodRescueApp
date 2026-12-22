@@ -11,6 +11,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
 import { realtimeSync } from '../../services/realtimeSync';
+import { remoteSync } from '../../services/remoteSync';
 import { useAppStore } from '../../store/useAppStore';
 import { colors, radius, type as typography } from '../../theme/tokens';
 import type { ConnectionStatus, OfflineAction } from '../../types';
@@ -28,6 +29,8 @@ const EVENT_META: Record<string, { icon: keyof typeof Ionicons.glyphMap; tint: s
   LISTING_CREATED: { icon: 'add-circle', tint: colors.accent },
   LISTING_CLAIMED: { icon: 'pricetag', tint: colors.blue },
   LISTING_UPDATED: { icon: 'create', tint: colors.purple },
+  LISTING_REMOVED: { icon: 'trash', tint: colors.red },
+  SNAPSHOT: { icon: 'server', tint: colors.teal },
   OFFLINE_SYNC: { icon: 'cloud-upload', tint: colors.teal },
   HEARTBEAT: { icon: 'pulse', tint: colors.labelTertiary },
 };
@@ -47,6 +50,7 @@ export default function AdminActivityScreen() {
   const { isTablet, horizontalPadding } = useResponsiveLayout();
   const connectionStatus = useAppStore((s) => s.connectionStatus);
   const pendingActions = useAppStore((s) => s.pendingOfflineActions);
+  const serverConnected = useAppStore((s) => s.serverConnected);
   const [log, setLog] = useState<LogEntry[]>([]);
   const counter = useRef(0);
 
@@ -121,6 +125,22 @@ export default function AdminActivityScreen() {
             onPress={() => realtimeSync.toggleConnection()}
             style={styles.connButton}
           />
+        </Card>
+
+        {/* Sync server */}
+        <Card style={styles.connCard}>
+          <View style={styles.connRow}>
+            <View style={styles.connLeft}>
+              <Ionicons name={serverConnected ? 'server' : 'server-outline'} size={20} color={serverConnected ? colors.accent : colors.labelTertiary} />
+              <View style={styles.connTextWrap}>
+                <Text style={styles.connTitle}>Sync server</Text>
+                <Text style={styles.connSub}>
+                  {serverConnected ? `${remoteSync.serverUrl()} — all devices synced` : 'Not running — start with npm run server'}
+                </Text>
+              </View>
+            </View>
+            <Badge label={serverConnected ? 'LIVE' : 'SIM'} tone={serverConnected ? 'green' : 'gray'} />
+          </View>
         </Card>
 
         {/* Offline queue */}

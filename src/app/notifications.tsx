@@ -15,6 +15,7 @@ const KIND_META: Record<NotificationKind, { icon: keyof typeof Ionicons.glyphMap
   listing: { icon: 'leaf', tint: colors.accent, soft: colors.accentSoft },
   claim: { icon: 'pricetag', tint: colors.blue, soft: colors.blueSoft },
   reservation: { icon: 'bookmark', tint: colors.purple, soft: colors.purpleSoft },
+  order: { icon: 'bicycle', tint: colors.orange, soft: colors.orangeSoft },
   sync: { icon: 'cloud-upload', tint: colors.teal, soft: colors.tealSoft },
   system: { icon: 'information-circle', tint: colors.labelSecondary, soft: colors.fill },
 };

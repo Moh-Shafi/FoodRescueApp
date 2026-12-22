@@ -31,6 +31,55 @@ export interface RescueStats {
 }
 
 // ==========================================
+// Courier delivery & KTP verification
+// ==========================================
+
+export interface Courier {
+  id: string;
+  name: string;
+  phone: string;
+  /** e.g. "Motorcycle · Honda Beat" */
+  vehicle: string;
+  plate: string;
+  rating: number;
+  deliveries: number;
+  /** Masked national ID (KTP) — only last 4 digits stored/displayed. */
+  ktpLast4: string;
+  ktpVerified: boolean;
+}
+
+export type DeliveryStage = 'assigned' | 'picked_up' | 'en_route' | 'delivered';
+
+export const DELIVERY_STAGES: DeliveryStage[] = ['assigned', 'picked_up', 'en_route', 'delivered'];
+
+export type OrderStatus = 'pending' | 'confirmed' | 'delivering' | 'delivered';
+
+export interface OrderEvent {
+  stage: string;
+  label: string;
+  at: string; // ISO timestamp
+}
+
+/** A customer booking that flows into courier delivery. */
+export interface FoodOrder {
+  id: string;
+  listingId: string;
+  title: string;
+  donorName: string;
+  pickupAddress: string; // address the customer typed at booking
+  servings: number;
+  image?: string;
+  status: OrderStatus;
+  courierId?: string;
+  stage?: DeliveryStage;
+  /** Receiver-side KTP check — courier only hands over when verified. */
+  ktpVerified: boolean;
+  ktpLast4?: string;
+  createdAt: string;
+  timeline: OrderEvent[];
+}
+
+// ==========================================
 // Milestone 3: Real-Time & Reactive Pipeline
 // ==========================================
 
@@ -40,6 +89,8 @@ export type RealtimeEventType =
   | 'LISTING_CREATED'
   | 'LISTING_CLAIMED'
   | 'LISTING_UPDATED'
+  | 'LISTING_REMOVED'
+  | 'SNAPSHOT'
   | 'OFFLINE_SYNC'
   | 'HEARTBEAT';
 

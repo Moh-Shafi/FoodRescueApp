@@ -10,7 +10,7 @@ import { notifyDevice } from '../services/systemNotify';
 const STORAGE_KEY = '@foodrescue:notifications_v1';
 const MAX_NOTIFICATIONS = 100;
 
-export type NotificationKind = 'listing' | 'claim' | 'reservation' | 'sync' | 'system';
+export type NotificationKind = 'listing' | 'claim' | 'reservation' | 'order' | 'sync' | 'system';
 
 export interface AppNotification {
   id: string;

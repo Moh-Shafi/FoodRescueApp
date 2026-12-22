@@ -20,10 +20,13 @@ import { cacheListings, enqueueOfflineAction } from '../../services/offlineCache
 import { useAppStore } from '../../store/useAppStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useNotificationStore } from '../../store/useNotificationStore';
+import { useOrderStore } from '../../store/useOrderStore';
+import { courierService } from '../../services/courierService';
 import { MOCK_LISTINGS } from '../../data/listings';
 import { realtimeSync } from '../../services/realtimeSync';
 import { formatDistanceKm } from '../../utils/geo';
 import { colors, radius } from '../../theme/tokens';
+import type { FoodOrder } from '../../types';
 
 type BookingPhase = 'idle' | 'form' | 'pending' | 'confirmed';
 
@@ -155,6 +158,27 @@ export default function ListingDetailScreen() {
           body: `${listing.donorName} confirmed "${listing.title}" — pick up at ${listing.address}.`,
         });
         setActiveNotification(`✅ ${listing.donorName} confirmed your booking for "${listing.title}"`);
+
+        // Create a tracked order — a KTP-verified courier gets assigned shortly.
+        const order: FoodOrder = {
+          id: `ord_${Date.now()}`,
+          listingId: listing.id,
+          title: listing.title,
+          donorName: listing.donorName,
+          pickupAddress: trimmed,
+          servings: listing.servings,
+          image: listing.image,
+          status: 'confirmed',
+          ktpVerified: false,
+          createdAt: new Date().toISOString(),
+          timeline: [
+            { stage: 'booked', label: 'Booking placed', at: new Date().toISOString() },
+            { stage: 'confirmed', label: `${listing.donorName} confirmed`, at: new Date().toISOString() },
+          ],
+        };
+        useOrderStore.getState().addOrder(order);
+        courierService.assignToOrder(order);
+
         await cacheListings(useAppStore.getState().listings);
         if (mounted.current) setPhase('confirmed');
       }, 5000);
@@ -291,8 +315,15 @@ export default function ListingDetailScreen() {
             </View>
             <View style={styles.pendingBody}>
               <Text style={styles.confirmedTitle}>Booking confirmed</Text>
-              <Text style={styles.pendingText}>Pick up at {listing.address} before {timeLeftLabel(listing.availableUntil).label.toLowerCase()}.</Text>
+              <Text style={styles.pendingText}>A KTP-verified courier is being assigned — track it in Orders.</Text>
             </View>
+            <Button
+              label="Track"
+              icon="bicycle-outline"
+              variant="tinted"
+              size="sm"
+              onPress={() => router.push('/orders')}
+            />
           </Animated.View>
         )}
 

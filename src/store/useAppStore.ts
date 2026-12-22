@@ -20,6 +20,8 @@ interface AppState {
   pendingOfflineActions: OfflineAction[];
   lastSyncTime: string | null;
   activeNotification: string | null;
+  /** True when the Node sync server (npm run server) is connected. */
+  serverConnected: boolean;
 
   setUserLocation: (loc: LatLng | null) => void;
   setListings: (listings: FoodListing[]) => void;
@@ -32,6 +34,7 @@ interface AppState {
   addOfflineAction: (action: OfflineAction) => void;
   removeOfflineAction: (id: string) => void;
   setActiveNotification: (notif: string | null) => void;
+  setServerConnected: (connected: boolean) => void;
 }
 
 function withDistances(listings: FoodListing[], user: LatLng | null): FoodListing[] {
@@ -50,6 +53,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   pendingOfflineActions: [],
   lastSyncTime: null,
   activeNotification: null,
+  serverConnected: false,
 
   setUserLocation: (loc) =>
     set({ userLocation: loc, listings: withDistances(get().listings, loc) }),
@@ -65,6 +69,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   setConnectionStatus: (status) => set({ connectionStatus: status }),
 
   addListing: (listing) => {
+    if (!listing?.id) return;
     const user = get().userLocation;
     const distanceKm = user ? haversineDistanceKm(user, listing.location) : undefined;
     const itemWithDist: FoodListing = { ...listing, distanceKm };
@@ -98,4 +103,6 @@ export const useAppStore = create<AppState>((set, get) => ({
     }),
 
   setActiveNotification: (notif) => set({ activeNotification: notif }),
+
+  setServerConnected: (connected) => set({ serverConnected: connected }),
 }));
