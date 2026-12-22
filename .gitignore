@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Archify skill + working dirs (keep only the rendered docs)
+.agents/
+.archify/
+archify-output/*.json
