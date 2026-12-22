@@ -1,0 +1,583 @@
+{
+  "verdict": "attention",
+  "counts": {
+    "findings": 14,
+    "error": 1,
+    "warning": 4,
+    "info": 9,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": null
+  },
+  "review": null,
+  "groups": [
+    {
+      "code": "coupling/cycle",
+      "severity": "error",
+      "count": 1,
+      "ids": [
+        "COUP-d70a089a746d"
+      ]
+    },
+    {
+      "code": "complexity/function",
+      "severity": "warning",
+      "count": 7,
+      "ids": [
+        "COMP-c447b6c0acd2",
+        "COMP-4c65b043f316",
+        "COMP-9e5cbf3d12e5",
+        "COMP-3bdb68a91ea3",
+        "COMP-3e5788103547",
+        "COMP-3777557e7e89",
+        "COMP-bf007daaf126"
+      ]
+    },
+    {
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "count": 3,
+      "ids": [
+        "COUP-eba13517c3c1",
+        "COUP-ae1c8038b1b9",
+        "COUP-0892417d878c"
+      ]
+    },
+    {
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "count": 3,
+      "ids": [
+        "COUP-919b01fdddea",
+        "COUP-031fe0ff97f0",
+        "COUP-9cba5b4e4de2"
+      ]
+    }
+  ],
+  "priorities": [
+    "COUP-d70a089a746d",
+    "COMP-c447b6c0acd2",
+    "COMP-4c65b043f316"
+  ],
+  "investigation": {
+    "leads": [
+      {
+        "id": "COUP-d70a089a746d",
+        "code": "coupling/cycle",
+        "severity": "error",
+        "message": "2 modules depend on each other at package level: src/services → src/store → src/services. See coupling/import-cycle for whether any file actually cycles.",
+        "where": "src/services/realtimeSync.ts:7",
+        "symbol": null,
+        "impact": {
+          "modules": 2,
+          "size": 0,
+          "fanIn": 6,
+          "files": 11
+        }
+      },
+      {
+        "id": "COMP-c447b6c0acd2",
+        "code": "complexity/function",
+        "severity": "warning",
+        "message": "NearbyScreen in src/app/(tabs)/map.tsx has cyclomatic complexity 29 (191 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+        "where": "src/app/(tabs)/map.tsx:29",
+        "symbol": "NearbyScreen",
+        "impact": {
+          "modules": 1,
+          "size": 29,
+          "fanIn": 0,
+          "files": 16
+        }
+      },
+      {
+        "id": "COMP-4c65b043f316",
+        "code": "complexity/function",
+        "severity": "warning",
+        "message": "ListingDetailScreen in src/app/listing/[id].tsx has cyclomatic complexity 25 (291 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+        "where": "src/app/listing/[id].tsx:30",
+        "symbol": "ListingDetailScreen",
+        "impact": {
+          "modules": 1,
+          "size": 25,
+          "fanIn": 0,
+          "files": 16
+        }
+      }
+    ],
+    "architecture": {
+      "modules": 10,
+      "edges": 22,
+      "hotspots": [
+        {
+          "id": "src-app",
+          "path": "src/app",
+          "files": 16,
+          "loc": 3599,
+          "fanIn": 0,
+          "fanOut": 8,
+          "instability": 1,
+          "entry": [
+            "src/app/(tabs)/index.tsx",
+            "src/app/admin/index.tsx",
+            "src/app/(tabs)/_layout.tsx"
+          ],
+          "readingWeight": 3599
+        },
+        {
+          "id": "src-components",
+          "path": "src/components",
+          "files": 23,
+          "loc": 1689,
+          "fanIn": 1,
+          "fanOut": 5,
+          "instability": 0.833,
+          "entry": [
+            "src/components/ui/Button.tsx",
+            "src/components/ui/Card.tsx",
+            "src/components/ui/Badge.tsx"
+          ],
+          "readingWeight": 3378
+        },
+        {
+          "id": "src-services",
+          "path": "src/services",
+          "files": 8,
+          "loc": 732,
+          "fanIn": 3,
+          "fanOut": 2,
+          "instability": 0.4,
+          "entry": [
+            "src/services/realtimeSync.ts",
+            "src/services/offlineCache.ts",
+            "src/services/fileStorage.ts"
+          ],
+          "readingWeight": 2196
+        },
+        {
+          "id": "src-data",
+          "path": "src/data",
+          "files": 2,
+          "loc": 315,
+          "fanIn": 2,
+          "fanOut": 1,
+          "instability": 0.333,
+          "entry": [
+            "src/data/listings.ts",
+            "src/data/users.ts"
+          ],
+          "readingWeight": 814.263
+        },
+        {
+          "id": "src-store",
+          "path": "src/store",
+          "files": 3,
+          "loc": 263,
+          "fanIn": 3,
+          "fanOut": 4,
+          "instability": 0.571,
+          "entry": [
+            "src/store/useAppStore.ts",
+            "src/store/useAuthStore.ts",
+            "src/store/useNotificationStore.ts"
+          ],
+          "readingWeight": 789
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "src-app",
+          "to": "src-components",
+          "weight": 66,
+          "sample": "src/app/(tabs)/index.tsx:12"
+        },
+        {
+          "from": "src-app",
+          "to": "src-store",
+          "weight": 26,
+          "sample": "src/app/(tabs)/index.tsx:21"
+        },
+        {
+          "from": "src-app",
+          "to": "src-theme",
+          "weight": 15,
+          "sample": "src/app/(tabs)/_layout.tsx:8"
+        },
+        {
+          "from": "src-app",
+          "to": "src-services",
+          "weight": 12,
+          "sample": "src/app/(tabs)/index.tsx:20"
+        },
+        {
+          "from": "src-app",
+          "to": "src-hooks",
+          "weight": 11,
+          "sample": "src/app/(tabs)/index.tsx:18"
+        }
+      ],
+      "structuralSignals": [
+        {
+          "id": "COUP-eba13517c3c1",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "src/utils: 5 of the other 9 modules depend on it directly or through other modules (56%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module src-utils",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 4,
+            "files": 1
+          }
+        },
+        {
+          "id": "COUP-919b01fdddea",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "src/services has no entry file: 3 modules import 5 of its 8 files directly (14 imports).",
+          "where": "src/app/(tabs)/index.tsx:20",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 3,
+            "files": 8
+          }
+        },
+        {
+          "id": "COUP-ae1c8038b1b9",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "src/app: it holds 52% of the analyzed source lines (3599 of 6930, in 16 files). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module src-app",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 0,
+            "files": 16
+          }
+        },
+        {
+          "id": "COUP-0892417d878c",
+          "code": "coupling/concentration",
+          "severity": "info",
+          "message": "src/types: 7 of the other 9 modules depend on it directly or through other modules (78%). It depends on no other module, the usual shape of a shared kernel: keep it small and stable.",
+          "where": "module src-types",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 6,
+            "files": 1
+          }
+        },
+        {
+          "id": "COUP-031fe0ff97f0",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "src/store has no entry file: 3 modules import 3 of its 3 files directly (31 imports).",
+          "where": "src/app/(tabs)/index.tsx:21",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 3,
+            "files": 3
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "COUP-d70a089a746d",
+      "code": "coupling/cycle",
+      "severity": "error",
+      "componentIds": [],
+      "moduleIds": [
+        "src-services",
+        "src-store"
+      ],
+      "impact": {
+        "modules": 2,
+        "size": 0,
+        "fanIn": 6,
+        "files": 11
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-c447b6c0acd2",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 29,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-4c65b043f316",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 25,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-eba13517c3c1",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "src-utils"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 4,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-ae1c8038b1b9",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-9e5cbf3d12e5",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 20,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3bdb68a91ea3",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 19,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3e5788103547",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-components"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 16,
+        "fanIn": 1,
+        "files": 23
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3777557e7e89",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 15,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-bf007daaf126",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-app"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 15,
+        "fanIn": 0,
+        "files": 16
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-0892417d878c",
+      "code": "coupling/concentration",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-types"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 6,
+        "files": 1
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-919b01fdddea",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-services"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 8
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-031fe0ff97f0",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-store"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-9cba5b4e4de2",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "src-components"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 1,
+        "files": 23
+      },
+      "relatedIds": [],
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "files": {
+      "analyzed": 58,
+      "excludedByRole": 0,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/target/**/*.kt",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**",
+        "**/.agents/**",
+        "**/.archify/**",
+        "**/.claude/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [],
+    "unresolved": {
+      "external": 154,
+      "outside": 0,
+      "unknown": 0,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [],
+    "boundaries": null,
+    "duplicates": null
+  }
+}

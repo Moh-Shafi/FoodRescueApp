@@ -1,0 +1,1583 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "19855650acdb28f32c43666e37fa89345dea28fd",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://local.invalid/foodrescue/FoodRescueApp-main.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "snapshotId": "8c855d88acfb1b4ae3e51b891fae8d07d759318c5faefdffffbceb6a77f06ad3"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 1,
+    "warnings": 4,
+    "info": 9,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "configDigest": "34a3f61beef9635d45d4a7bc9c07d70eaa3f08e68c1ca27c76217fa8f04fa371",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": "tsconfig.json",
+        "optionsDigest": "622b3cc957772ae69f2248d52e229d2bd5a55aec8f3e8e375e0af5905c0e8c28",
+        "selectionDigest": "9dd57c0adcb827843aab321c1ce3f58603dc20d1fba4e3c7de5cefa76eb294d8",
+        "files": [
+          "eslint.config.js",
+          "src/app/(tabs)/_layout.tsx",
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx",
+          "src/components/Animated/AnimatedButton.tsx",
+          "src/components/Animated/AnimatedCard.tsx",
+          "src/components/FoodMarker.tsx",
+          "src/components/HeaderBack.tsx",
+          "src/components/HorizontalScroll.tsx",
+          "src/components/ListingCard.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/components/Skeleton/ListingSkeleton.tsx",
+          "src/components/Skeleton/SkeletonBox.tsx",
+          "src/components/Skeleton/index.ts",
+          "src/components/food/CategoryBar.tsx",
+          "src/components/food/FoodCard.tsx",
+          "src/components/food/foodMeta.ts",
+          "src/components/ui/Avatar.tsx",
+          "src/components/ui/Badge.tsx",
+          "src/components/ui/Button.tsx",
+          "src/components/ui/Card.tsx",
+          "src/components/ui/PressableScale.tsx",
+          "src/components/ui/SegmentedControl.tsx",
+          "src/components/ui/StatTile.tsx",
+          "src/components/ui/TextField.tsx",
+          "src/data/listings.ts",
+          "src/data/users.ts",
+          "src/hooks/useLocationTracking.ts",
+          "src/hooks/useResponsiveLayout.ts",
+          "src/services/fileStorage.ts",
+          "src/services/fileStorage.web.ts",
+          "src/services/offlineCache.ts",
+          "src/services/realtimeSync.ts",
+          "src/services/searchPipeline.ts",
+          "src/services/secureStore.ts",
+          "src/services/systemNotify.ts",
+          "src/services/systemNotify.web.ts",
+          "src/store/useAppStore.ts",
+          "src/store/useAuthStore.ts",
+          "src/store/useNotificationStore.ts",
+          "src/theme/tokens.ts",
+          "src/types/index.ts",
+          "src/utils/geo.ts"
+        ],
+        "members": [
+          "eslint.config.js",
+          "src/app/(tabs)/_layout.tsx",
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx",
+          "src/components/Animated/AnimatedButton.tsx",
+          "src/components/Animated/AnimatedCard.tsx",
+          "src/components/FoodMarker.tsx",
+          "src/components/HeaderBack.tsx",
+          "src/components/HorizontalScroll.tsx",
+          "src/components/ListingCard.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/components/Skeleton/ListingSkeleton.tsx",
+          "src/components/Skeleton/SkeletonBox.tsx",
+          "src/components/Skeleton/index.ts",
+          "src/components/food/CategoryBar.tsx",
+          "src/components/food/FoodCard.tsx",
+          "src/components/food/foodMeta.ts",
+          "src/components/ui/Avatar.tsx",
+          "src/components/ui/Badge.tsx",
+          "src/components/ui/Button.tsx",
+          "src/components/ui/Card.tsx",
+          "src/components/ui/PressableScale.tsx",
+          "src/components/ui/SegmentedControl.tsx",
+          "src/components/ui/StatTile.tsx",
+          "src/components/ui/TextField.tsx",
+          "src/data/listings.ts",
+          "src/data/users.ts",
+          "src/hooks/useLocationTracking.ts",
+          "src/hooks/useResponsiveLayout.ts",
+          "src/services/fileStorage.ts",
+          "src/services/fileStorage.web.ts",
+          "src/services/offlineCache.ts",
+          "src/services/realtimeSync.ts",
+          "src/services/searchPipeline.ts",
+          "src/services/secureStore.ts",
+          "src/services/systemNotify.ts",
+          "src/services/systemNotify.web.ts",
+          "src/store/useAppStore.ts",
+          "src/store/useAuthStore.ts",
+          "src/store/useNotificationStore.ts",
+          "src/theme/tokens.ts",
+          "src/types/index.ts",
+          "src/utils/geo.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 58,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COMP-9e5cbf3d12e5",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "HomeScreen in src/app/(tabs)/index.tsx has cyclomatic complexity 20 (183 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/(tabs)/index.tsx",
+        "function": "HomeScreen",
+        "line": 27,
+        "endLine": 209
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 1,
+        "deepestLine": 40,
+        "length": 183
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/index.tsx"
+        ],
+        "lines": [
+          27,
+          209
+        ],
+        "sha256": "3cbc206473ebcd17504ec8340f095f708a485d59a21394e379cd37b5b685a9a8"
+      }
+    },
+    {
+      "id": "COMP-c447b6c0acd2",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "NearbyScreen in src/app/(tabs)/map.tsx has cyclomatic complexity 29 (191 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/(tabs)/map.tsx",
+        "function": "NearbyScreen",
+        "line": 29,
+        "endLine": 219
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 29,
+        "nesting": 1,
+        "deepestLine": 42,
+        "length": 191
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/map.tsx"
+        ],
+        "lines": [
+          29,
+          219
+        ],
+        "sha256": "4e92566fc544317e0f4b7bd402c978082d8c08d628b9ad7d82cb98e7f758cffe"
+      }
+    },
+    {
+      "id": "COMP-3777557e7e89",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "AdminActivityScreen in src/app/admin/activity.tsx has cyclomatic complexity 15 (134 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/admin/activity.tsx",
+        "function": "AdminActivityScreen",
+        "line": 46,
+        "endLine": 179
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 15,
+        "nesting": 0,
+        "deepestLine": 46,
+        "length": 134
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/admin/activity.tsx"
+        ],
+        "lines": [
+          46,
+          179
+        ],
+        "sha256": "b937f2eeba2ce93cf7762a98760870fdb926dae677f14f5deef647ea54e55f85"
+      }
+    },
+    {
+      "id": "COMP-3bdb68a91ea3",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "AdminDashboard in src/app/admin/index.tsx has cyclomatic complexity 19 (230 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/admin/index.tsx",
+        "function": "AdminDashboard",
+        "line": 40,
+        "endLine": 269
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 1,
+        "deepestLine": 73,
+        "length": 230
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/admin/index.tsx"
+        ],
+        "lines": [
+          40,
+          269
+        ],
+        "sha256": "43d27db6c8b6e630806e8968198b1ac373d100aa4c60eacb102e6cb9fd8b4020"
+      }
+    },
+    {
+      "id": "COMP-4c65b043f316",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "ListingDetailScreen in src/app/listing/[id].tsx has cyclomatic complexity 25 (291 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/listing/[id].tsx",
+        "function": "ListingDetailScreen",
+        "line": 30,
+        "endLine": 320
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 25,
+        "nesting": 1,
+        "deepestLine": 52,
+        "length": 291
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/listing/[id].tsx"
+        ],
+        "lines": [
+          30,
+          320
+        ],
+        "sha256": "7e7137727ab12a2c1d8b58032d8deb2b7c0d9db7719c26741fcba95e4bc2e6ca"
+      }
+    },
+    {
+      "id": "COMP-bf007daaf126",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "SearchScreen in src/app/search.tsx has cyclomatic complexity 15 (117 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/app/search.tsx",
+        "function": "SearchScreen",
+        "line": 25,
+        "endLine": 141
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 15,
+        "nesting": 0,
+        "deepestLine": 25,
+        "length": 117
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/search.tsx"
+        ],
+        "lines": [
+          25,
+          141
+        ],
+        "sha256": "d4e50d28d3d8160cd76e981549ca9c97f04e154f04d9ea1b857e80c37f62c5c9"
+      }
+    },
+    {
+      "id": "COMP-3e5788103547",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "FoodCard in src/components/food/FoodCard.tsx has cyclomatic complexity 16 (104 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "src/components/food/FoodCard.tsx",
+        "function": "FoodCard",
+        "line": 25,
+        "endLine": 128
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 16,
+        "nesting": 1,
+        "deepestLine": 79,
+        "length": 104
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/components/food/FoodCard.tsx"
+        ],
+        "lines": [
+          25,
+          128
+        ],
+        "sha256": "061e0bb6721b1bc48a1e94b64e99fbdfe666d09e63b792c4e8c5dbcdc8416e8a"
+      }
+    },
+    {
+      "id": "COUP-ae1c8038b1b9",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/app: it holds 52% of the analyzed source lines (3599 of 6930, in 16 files). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-app"
+      },
+      "evidence": {
+        "reasons": [
+          "size"
+        ],
+        "size": {
+          "loc": 3599,
+          "totalLoc": 6930,
+          "files": 16,
+          "share": 0.52
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "list the reasons this module changes; parts that change for different reasons are candidates to separate",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/_layout.tsx",
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx"
+        ],
+        "sha256": "275b394003c6c6db67f380f390e8762bc84707d68bc0e78d5917e4fd5a7ce549"
+      }
+    },
+    {
+      "id": "COUP-0892417d878c",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/types: 7 of the other 9 modules depend on it directly or through other modules (78%). It depends on no other module, the usual shape of a shared kernel: keep it small and stable.",
+      "subject": {
+        "module": "src-types"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 6,
+          "dependencies": 0,
+          "modules": 9,
+          "share": 0.78,
+          "sample": [
+            "src-app",
+            "src-components",
+            "src-data",
+            "src-hooks",
+            "src-services",
+            "src-store",
+            "src-utils"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/types/index.ts"
+        ],
+        "sha256": "b9e6421924c9ed911c5a53d77a7ca4b437c908a922f9c3357f8b2eec2f8fbeab"
+      }
+    },
+    {
+      "id": "COUP-eba13517c3c1",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "src/utils: 5 of the other 9 modules depend on it directly or through other modules (56%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "src-utils"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 5,
+          "direct": 4,
+          "dependencies": 1,
+          "modules": 9,
+          "share": 0.56,
+          "sample": [
+            "src-app",
+            "src-components",
+            "src-hooks",
+            "src-services",
+            "src-store"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/utils/geo.ts"
+        ],
+        "sha256": "f27310f9085c1059dee748b3807be74e89dfbb50b08ebe1a3e8b548d9911079d"
+      }
+    },
+    {
+      "id": "COUP-d70a089a746d",
+      "code": "coupling/cycle",
+      "dimension": "coupling",
+      "severity": "error",
+      "confidence": 1,
+      "message": "2 modules depend on each other at package level: src/services → src/store → src/services. See coupling/import-cycle for whether any file actually cycles.",
+      "subject": {
+        "modules": [
+          "src-services",
+          "src-store"
+        ]
+      },
+      "evidence": {
+        "kind": "eager",
+        "path": [
+          "src-services",
+          "src-store"
+        ],
+        "edges": [
+          {
+            "from": "src-services",
+            "to": "src-store",
+            "weight": 2,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "src-store",
+            "to": "src-services",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          }
+        ],
+        "closingLazyImports": [],
+        "imports": [
+          {
+            "file": "src/services/realtimeSync.ts",
+            "line": 7,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/services/realtimeSync.ts",
+            "line": 8,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/store/useNotificationStore.ts",
+            "line": 8,
+            "to": "src/services/systemNotify.ts"
+          }
+        ],
+        "totalImports": 3,
+        "threshold": null
+      },
+      "supportedFixes": [
+        "move the shared piece both sides need into a new leaf module",
+        "invert one edge by passing the dependency in as a parameter",
+        "if one direction is a single import, check whether it is a convenience re-export that can be dropped"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/services/fileStorage.ts",
+          "src/services/fileStorage.web.ts",
+          "src/services/offlineCache.ts",
+          "src/services/realtimeSync.ts",
+          "src/services/searchPipeline.ts",
+          "src/services/secureStore.ts",
+          "src/services/systemNotify.ts",
+          "src/services/systemNotify.web.ts",
+          "src/store/useAppStore.ts",
+          "src/store/useAuthStore.ts",
+          "src/store/useNotificationStore.ts"
+        ],
+        "sha256": "7a4696dfe262b5dce0cc5d124a83f6096617102e490d81d5391e21a716e76161"
+      }
+    },
+    {
+      "id": "COUP-9cba5b4e4de2",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/components has no entry file: 1 module imports 17 of its 23 files directly (66 imports).",
+      "subject": {
+        "module": "src-components"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/components/Animated/AnimatedButton.tsx",
+          "src/components/HeaderBack.tsx",
+          "src/components/HorizontalScroll.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/components/Skeleton/index.ts",
+          "src/components/food/CategoryBar.tsx",
+          "src/components/food/FoodCard.tsx",
+          "src/components/food/foodMeta.ts",
+          "src/components/ui/Avatar.tsx",
+          "src/components/ui/Badge.tsx",
+          "src/components/ui/Button.tsx",
+          "src/components/ui/Card.tsx",
+          "src/components/ui/PressableScale.tsx",
+          "src/components/ui/SegmentedControl.tsx",
+          "src/components/ui/StatTile.tsx",
+          "src/components/ui/TextField.tsx"
+        ],
+        "moduleFiles": 23,
+        "consumers": [
+          "src-app"
+        ],
+        "viaEntry": 0,
+        "totalImports": 66,
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx"
+        ],
+        "imports": [
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 12,
+            "to": "src/components/food/CategoryBar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 13,
+            "to": "src/components/food/FoodCard.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 14,
+            "to": "src/components/Skeleton/index.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 15,
+            "to": "src/components/NetworkStatusBar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 16,
+            "to": "src/components/NotificationBell.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 23,
+            "to": "src/components/HorizontalScroll.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 24,
+            "to": "src/components/food/foodMeta.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 11,
+            "to": "src/components/food/CategoryBar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 12,
+            "to": "src/components/food/FoodCard.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 13,
+            "to": "src/components/NotificationBell.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 14,
+            "to": "src/components/ui/Avatar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 20,
+            "to": "src/components/HorizontalScroll.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 21,
+            "to": "src/components/food/foodMeta.ts"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 15,
+            "to": "src/components/food/FoodCard.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 16,
+            "to": "src/components/food/CategoryBar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 17,
+            "to": "src/components/Skeleton/index.ts"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 18,
+            "to": "src/components/NetworkStatusBar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 19,
+            "to": "src/components/NotificationBell.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 25,
+            "to": "src/components/food/foodMeta.ts"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 27,
+            "to": "src/components/ui/PressableScale.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 11,
+            "to": "src/components/food/FoodCard.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 12,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 13,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 14,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 10,
+            "to": "src/components/ui/Avatar.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 11,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 12,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 13,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/_layout.tsx",
+            "line": 7,
+            "to": "src/components/HeaderBack.tsx"
+          },
+          {
+            "file": "src/app/admin/activity.tsx",
+            "line": 9,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/admin/activity.tsx",
+            "line": 10,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/admin/activity.tsx",
+            "line": 11,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 11,
+            "to": "src/components/ui/Avatar.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 12,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 13,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 14,
+            "to": "src/components/ui/StatTile.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 15,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 16,
+            "to": "src/components/NotificationBell.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 11,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 12,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 13,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 14,
+            "to": "src/components/ui/PressableScale.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 15,
+            "to": "src/components/ui/SegmentedControl.tsx"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 16,
+            "to": "src/components/ui/TextField.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 13,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 14,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 15,
+            "to": "src/components/ui/PressableScale.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 16,
+            "to": "src/components/ui/TextField.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 17,
+            "to": "src/components/food/CategoryBar.tsx"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 18,
+            "to": "src/components/food/foodMeta.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 12,
+            "to": "src/components/NetworkStatusBar.tsx"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 13,
+            "to": "src/components/Animated/AnimatedButton.tsx"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 14,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 15,
+            "to": "src/components/ui/TextField.tsx"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 16,
+            "to": "src/components/food/foodMeta.ts"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 19,
+            "to": "src/components/ui/Button.tsx"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 20,
+            "to": "src/components/ui/Card.tsx"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 21,
+            "to": "src/components/ui/TextField.tsx"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 22,
+            "to": "src/components/ui/PressableScale.tsx"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 23,
+            "to": "src/components/ui/Badge.tsx"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 24,
+            "to": "src/components/ui/Avatar.tsx"
+          },
+          {
+            "file": "src/app/notifications.tsx",
+            "line": 10,
+            "to": "src/components/ui/PressableScale.tsx"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 8,
+            "to": "src/components/food/FoodCard.tsx"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 9,
+            "to": "src/components/HorizontalScroll.tsx"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 10,
+            "to": "src/components/NetworkStatusBar.tsx"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 11,
+            "to": "src/components/Skeleton/index.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/components that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx",
+          "src/components/Animated/AnimatedButton.tsx",
+          "src/components/HeaderBack.tsx",
+          "src/components/HorizontalScroll.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/components/Skeleton/index.ts",
+          "src/components/food/CategoryBar.tsx",
+          "src/components/food/FoodCard.tsx",
+          "src/components/food/foodMeta.ts",
+          "src/components/ui/Avatar.tsx",
+          "src/components/ui/Badge.tsx",
+          "src/components/ui/Button.tsx",
+          "src/components/ui/Card.tsx",
+          "src/components/ui/PressableScale.tsx",
+          "src/components/ui/SegmentedControl.tsx",
+          "src/components/ui/StatTile.tsx",
+          "src/components/ui/TextField.tsx"
+        ],
+        "sha256": "e3197983beb024f772a59f1351df28e26d730f7ca9a396731d82ea0894c2af49"
+      }
+    },
+    {
+      "id": "COUP-919b01fdddea",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/services has no entry file: 3 modules import 5 of its 8 files directly (14 imports).",
+      "subject": {
+        "module": "src-services"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/services/fileStorage.ts",
+          "src/services/offlineCache.ts",
+          "src/services/realtimeSync.ts",
+          "src/services/searchPipeline.ts",
+          "src/services/systemNotify.ts"
+        ],
+        "moduleFiles": 8,
+        "consumers": [
+          "src-app",
+          "src-components",
+          "src-store"
+        ],
+        "viaEntry": 0,
+        "totalImports": 14,
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/search.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/store/useNotificationStore.ts"
+        ],
+        "imports": [
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 20,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 17,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 22,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/admin/_layout.tsx",
+            "line": 8,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/admin/activity.tsx",
+            "line": 13,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 18,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 17,
+            "to": "src/services/offlineCache.ts"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 19,
+            "to": "src/services/offlineCache.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 18,
+            "to": "src/services/fileStorage.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 19,
+            "to": "src/services/offlineCache.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 24,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 13,
+            "to": "src/services/searchPipeline.ts"
+          },
+          {
+            "file": "src/components/Milestone3DemoModal.tsx",
+            "line": 17,
+            "to": "src/services/realtimeSync.ts"
+          },
+          {
+            "file": "src/store/useNotificationStore.ts",
+            "line": 8,
+            "to": "src/services/systemNotify.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/services that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/search.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/services/fileStorage.ts",
+          "src/services/offlineCache.ts",
+          "src/services/realtimeSync.ts",
+          "src/services/searchPipeline.ts",
+          "src/services/systemNotify.ts",
+          "src/store/useNotificationStore.ts"
+        ],
+        "sha256": "f79639264859061176a9e6013f85bf84272f9ed029cb9f85cabf028b1ba4cbab"
+      }
+    },
+    {
+      "id": "COUP-031fe0ff97f0",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "src/store has no entry file: 3 modules import 3 of its 3 files directly (31 imports).",
+      "subject": {
+        "module": "src-store"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "src/store/useAppStore.ts",
+          "src/store/useAuthStore.ts",
+          "src/store/useNotificationStore.ts"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "src-app",
+          "src-components",
+          "src-services"
+        ],
+        "viaEntry": 0,
+        "totalImports": 31,
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/services/realtimeSync.ts"
+        ],
+        "imports": [
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 21,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.tsx",
+            "line": 22,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 18,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/index.web.tsx",
+            "line": 19,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/map.tsx",
+            "line": 23,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 15,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/orders.tsx",
+            "line": 16,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 14,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/(tabs)/profile.tsx",
+            "line": 15,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/_layout.tsx",
+            "line": 5,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/_layout.tsx",
+            "line": 6,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/app/admin/_layout.tsx",
+            "line": 9,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/admin/_layout.tsx",
+            "line": 10,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/admin/activity.tsx",
+            "line": 14,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 19,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/admin/index.tsx",
+            "line": 20,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 19,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/admin/listings.tsx",
+            "line": 20,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 20,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/admin/new-listing.tsx",
+            "line": 21,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 20,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 21,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/listing/[id].tsx",
+            "line": 22,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/app/login.tsx",
+            "line": 26,
+            "to": "src/store/useAuthStore.ts"
+          },
+          {
+            "file": "src/app/notifications.tsx",
+            "line": 11,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/app/search.tsx",
+            "line": 14,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/components/Milestone3DemoModal.tsx",
+            "line": 18,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/components/NetworkStatusBar.tsx",
+            "line": 13,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/components/NotificationBell.tsx",
+            "line": 6,
+            "to": "src/store/useNotificationStore.ts"
+          },
+          {
+            "file": "src/services/realtimeSync.ts",
+            "line": 7,
+            "to": "src/store/useAppStore.ts"
+          },
+          {
+            "file": "src/services/realtimeSync.ts",
+            "line": 8,
+            "to": "src/store/useNotificationStore.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to src/store that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "src/app/(tabs)/index.tsx",
+          "src/app/(tabs)/index.web.tsx",
+          "src/app/(tabs)/map.tsx",
+          "src/app/(tabs)/orders.tsx",
+          "src/app/(tabs)/profile.tsx",
+          "src/app/_layout.tsx",
+          "src/app/admin/_layout.tsx",
+          "src/app/admin/activity.tsx",
+          "src/app/admin/index.tsx",
+          "src/app/admin/listings.tsx",
+          "src/app/admin/new-listing.tsx",
+          "src/app/listing/[id].tsx",
+          "src/app/login.tsx",
+          "src/app/notifications.tsx",
+          "src/app/search.tsx",
+          "src/components/Milestone3DemoModal.tsx",
+          "src/components/NetworkStatusBar.tsx",
+          "src/components/NotificationBell.tsx",
+          "src/services/realtimeSync.ts",
+          "src/store/useAppStore.ts",
+          "src/store/useAuthStore.ts",
+          "src/store/useNotificationStore.ts"
+        ],
+        "sha256": "04a7c68c7a1ffec46281d28e2c30d13193f6d5df293f0c4eefdc3cd8000f678e"
+      }
+    }
+  ]
+}

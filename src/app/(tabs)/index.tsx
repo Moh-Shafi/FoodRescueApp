@@ -17,6 +17,7 @@ import { NotificationBell } from '../../components/NotificationBell';
 import { MOCK_LISTINGS } from '../../data/listings';
 import { useLocationTracking } from '../../hooks/useLocationTracking';
 import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
+import { reverseGeocode } from '../../services/geocoding';
 import { realtimeSync } from '../../services/realtimeSync';
 import { useAppStore } from '../../store/useAppStore';
 import { useAuthStore } from '../../store/useAuthStore';
@@ -32,6 +33,7 @@ export default function HomeScreen() {
   const setUserLocation = useAppStore((s) => s.setUserLocation);
   const [isInitializing, setIsInitializing] = useState(true);
   const [category, setCategory] = useState<CategoryName>('All');
+  const [areaName, setAreaName] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -50,6 +52,17 @@ export default function HomeScreen() {
   useEffect(() => {
     if (location) setUserLocation({ latitude: location.coords.latitude, longitude: location.coords.longitude });
   }, [location, setUserLocation]);
+
+  // Reverse-geocode the GPS fix into an area name for the header
+  // (external Nominatim API → typed PlaceInfo object).
+  useEffect(() => {
+    if (!location) return;
+    let mounted = true;
+    reverseGeocode({ latitude: location.coords.latitude, longitude: location.coords.longitude })
+      .then((place) => { if (mounted) setAreaName(place.label); })
+      .catch(() => { /* keep the generic 'Near you' label */ });
+    return () => { mounted = false; };
+  }, [location]);
 
   const tracking = status === 'tracking';
   const available = useMemo(
@@ -92,7 +105,7 @@ export default function HomeScreen() {
             <Text style={styles.greeting}>Hungry, {firstName}?</Text>
             <View style={styles.locRow}>
               <Ionicons name="location" size={12} color={colors.accent} />
-              <Text style={styles.locText}>{tracking ? 'Near you · GPS on' : 'Jakarta · GPS off'}</Text>
+              <Text style={styles.locText} numberOfLines={1}>{tracking ? `${areaName ?? 'Near you'} · GPS on` : 'Jakarta · GPS off'}</Text>
             </View>
           </View>
           <NotificationBell color={colors.label} />

@@ -115,6 +115,26 @@ server/
 
 Separation of concerns: **screens** handle UI only, **hooks** own platform side-effects, **services** wrap native/storage/realtime APIs, **stores** own state, **utils** hold pure functions.
 
+## Interactive Architecture Docs (Archify)
+
+Source-backed diagrams generated from the code itself — every node cites the file and lines that own it. Open the HTML files for the full interactive viewer.
+
+**📄 [How the app works end to end](archify-output/foodrescue-how-it-works.html)** — one-page explainer: system wiring, cross-device sync, the search algorithm, booking → courier delivery, KTP verification, and where state lives.
+
+**System map** — [open interactive](archify-output/foodrescue-system.html)
+
+![FoodRescue system map](archify-output/foodrescue-system.svg)
+
+**Reactive search algorithm** — `debounceTime → distinctUntilChanged → switchMap` — [open interactive](archify-output/foodrescue-search-pipeline.html)
+
+![Reactive search pipeline](archify-output/foodrescue-search-pipeline.svg)
+
+**Booking → courier delivery lifecycle, online + offline queue** — [open interactive](archify-output/foodrescue-booking.html)
+
+![Booking lifecycle](archify-output/foodrescue-booking.svg)
+
+**Architecture Diagnosis** — [Atlas dependency map + findings](archify-output/repo.analysis.html) (star map, 3D view, coupling/complexity report)
+
 ## Milestone Progress
 
 | Meeting | Milestone | Deliverables | Status |

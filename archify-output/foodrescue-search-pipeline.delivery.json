@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "480d6495-06a8-41f5-9d13-b6cd18ab895d",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\ifm\\FoodRescueApp-main\\.archify\\dataflow-search\\candidate.json",
+  "output": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-search-pipeline.html",
+  "specification": {
+    "sha256": "a751b1250753cf27fbd67ccd27ed46c16bab5bcef4d7322143afeb6766648762",
+    "bytes": 5525
+  },
+  "artifact": {
+    "sha256": "b7fa9ad788e3cc8e961c40ad9f4852f468f7ec871fa06162889a4686945dd249",
+    "bytes": 1205918
+  }
+}

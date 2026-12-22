@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-22T08:19:35.570Z",
+  "specification": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md",
+    "sha256": "52abe55af85c6789aaf02c1517f2249e114ed78c15de0b98ea779139d4c50566",
+    "bytes": 9131
+  },
+  "artifact": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+    "sha256": "75a29a90becd5cbe37b86b49ffaf480dc3ff603977a16d313645dbb321995123",
+    "bytes": 2177292
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\ifm\\FoodRescueApp-main\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md",
+        "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\ifm\\FoodRescueApp-main",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "52abe55af85c6789aaf02c1517f2249e114ed78c15de0b98ea779139d4c50566",
+          "bytes": 9131
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1512,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\ifm\\FoodRescueApp-main\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md",
+        "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\ifm\\FoodRescueApp-main",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "1b05c7b5-5779-46f4-949b-a2aef42dbf27",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md",
+        "output": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+        "explainer": {
+          "preparedSha256": "93dd4666497910d54d6cb5703e6cb0e50fb9129a54b45c92918e88d4e6e452f0",
+          "dependencies": [
+            {
+              "kind": "repository",
+              "id": "geo",
+              "path": "src/utils/geo.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "a48972bdb3382e02d26cf6f6eb75e0eb48d8194a9ddc5f45d362961ee6aaafc6",
+              "bytes": 1123
+            },
+            {
+              "kind": "repository",
+              "id": "realtime",
+              "path": "src/services/realtimeSync.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "feb94b74b1467aecda906cf50c7c1fd620536df9a3ed5f74f6e4f883406342e1",
+              "bytes": 4385
+            },
+            {
+              "kind": "repository",
+              "id": "remote",
+              "path": "src/services/remoteSync.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "ad8ff620be3fcbf9ae3e701d68b1317c1151e3ff5244fc45cad695db8ed2b5bb",
+              "bytes": 3575
+            },
+            {
+              "kind": "repository",
+              "id": "serverSrc",
+              "path": "server/index.js",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "3f8a44a6314e88ace461ede2991e5ab2565d3a7d1d468804c68f8669a5082a20",
+              "bytes": 2514
+            },
+            {
+              "kind": "repository",
+              "id": "searchPipe",
+              "path": "src/services/searchPipeline.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "4701ce942828fedf14d61241cc8a1c8dc0b9ad03450187c15129a62befccabec",
+              "bytes": 1328
+            },
+            {
+              "kind": "repository",
+              "id": "booking",
+              "path": "src/app/listing/[id].tsx",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "b85ebb66b61ab45b6d4220c13032b21f684968eb7f73006641c5fc285dcd1181",
+              "bytes": 3177
+            },
+            {
+              "kind": "repository",
+              "id": "courier",
+              "path": "src/services/courierService.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "7698fa65a20e5e911d26d0e2e37a393699ae6c95fd1d7e1a005e498663abe379",
+              "bytes": 3000
+            },
+            {
+              "kind": "repository",
+              "id": "ktp",
+              "path": "src/services/courierService.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "98413a8b9ca351ff272398c316c3e00a69b76afdf9dcb0e36a476c6af1637f8e",
+              "bytes": 920
+            },
+            {
+              "kind": "repository",
+              "id": "offlineSrc",
+              "path": "src/services/offlineCache.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "89e4b5915c28b8047affd238b86ec882314265730499e403283d49ce952c53bd",
+              "bytes": 1039
+            },
+            {
+              "kind": "repository",
+              "id": "adminLayout",
+              "path": "src/app/admin/_layout.tsx",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "faa19d67fcd4f317b3562427fc6268bae73c017fc5a86504f835cc5ac6dcfbd4",
+              "bytes": 1865
+            },
+            {
+              "kind": "repository",
+              "id": "adminIndex",
+              "path": "src/app/admin/index.tsx",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "178ac08db1a217e223a45183c51ba3d0e5fb4e999acf2e19ec7feedee6590714",
+              "bytes": 1730
+            },
+            {
+              "kind": "repository",
+              "id": "appStore",
+              "path": "src/store/useAppStore.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "07d46c546694a66dc73f9c619347c6f5855a4dc2d6a013f593d9190ecd2ee168",
+              "bytes": 2116
+            },
+            {
+              "kind": "repository",
+              "id": "orderStore",
+              "path": "src/store/useOrderStore.ts",
+              "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+              "sha256": "7d05acfcc57a7d3dbef7af5f0b74a9db8c2294470ac96db60396d9736ee306c0",
+              "bytes": 1834
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "system-map",
+              "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\system.architecture.json",
+              "relativePath": "system.architecture.json",
+              "sha256": "feb0f998e217a6c5ed8ba8899f758f16f0f50bdd189a323fa263b83799e8b11e",
+              "bytes": 9767
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "search-flow",
+              "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\search.dataflow.json",
+              "relativePath": "search.dataflow.json",
+              "sha256": "9dfc2472e7431b55cee77460b4ed127f6ab47ec97ed4577ac2964c87edbe0f62",
+              "bytes": 5469
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "booking-flow",
+              "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\booking.lifecycle.json",
+              "relativePath": "booking.lifecycle.json",
+              "sha256": "f669e81275d8197bb0bb2aa21fdce2e4d5d0eaf7304755d9d20c1ac8ca4d3f9f",
+              "bytes": 8214
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "52abe55af85c6789aaf02c1517f2249e114ed78c15de0b98ea779139d4c50566",
+          "bytes": 9131
+        },
+        "artifact": {
+          "sha256": "75a29a90becd5cbe37b86b49ffaf480dc3ff603977a16d313645dbb321995123",
+          "bytes": 2177292
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "explainer/writing-sentence-length",
+            "severity": "warning",
+            "message": "Sentence has 33 reading units, above the configured en limit of 28.",
+            "subject": {
+              "line": 42,
+              "component": "prose",
+              "panelId": "remote-sync",
+              "input": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md"
+            },
+            "evidence": {
+              "rule": "sentence-length",
+              "reason": "Sentence has 33 reading units, above the configured en limit of 28.",
+              "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+              "units": 33,
+              "limit": 28
+            },
+            "supportedFixes": [
+              "Split at a logical action or condition boundary while preserving qualifications and causal links."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: Sentence has 33 reading units, above the configured en limit of 28."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 607,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\ifm\\FoodRescueApp-main\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "75a29a90becd5cbe37b86b49ffaf480dc3ff603977a16d313645dbb321995123",
+          "bytes": 2177292
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "140 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "16 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "system-map: pass",
+              "search-flow: pass",
+              "booking-flow: pass"
+            ]
+          },
+          {
+            "name": "explainer_caption_targets",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "diagnostics": [],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "system-map",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:system-map>",
+                "artifact": {
+                  "sha256": "dce31b695d09210367a129668bd43eeadd695798845fdaaf0a721a3e41bcaf27",
+                  "bytes": 1233245
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 1,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 9,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 9.999999999999998,
+                    "maxBends": 2,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1.1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 20,
+                    "minInteriorSegmentPx": 116,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [
+                      {
+                        "left": {
+                          "from": "remote",
+                          "to": "stores",
+                          "label": "watch diffs",
+                          "collectionIndex": 8,
+                          "artifactIndex": 9
+                        },
+                        "right": {
+                          "from": "admin",
+                          "to": "realtime",
+                          "label": "events$ · toggle · flush",
+                          "collectionIndex": 13,
+                          "artifactIndex": 14
+                        },
+                        "point": [
+                          638,
+                          291
+                        ]
+                      }
+                    ],
+                    "crowdedSides": [
+                      {
+                        "node": "stores",
+                        "label": "Zustand stores",
+                        "side": "left",
+                        "relationships": 3,
+                        "sidePx": 56,
+                        "neededPx": 60
+                      },
+                      {
+                        "node": "remote",
+                        "label": "remoteSync",
+                        "side": "right",
+                        "relationships": 3,
+                        "sidePx": 56,
+                        "neededPx": 60
+                      }
+                    ],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 69,
+                    "emptyTopRatio": 0.148,
+                    "occupiedTop": 69,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 465,
+                    "typicalNodeHeight": 56,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 1290.9090909090908,
+                    "actualBudgetPx": 1290.9090909090908,
+                    "actualReaderWidth": 1320.9090909090908,
+                    "desiredReaderWidth": 1320.9090909090908,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 10,
+                    "requestedTargetMet": false,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": null,
+                      "from": "screens",
+                      "to": "stores"
+                    },
+                    "minimumSourceTextPx": 11,
+                    "minimumProjectedTextPx": 9.999999999999998,
+                    "semanticTextCount": 23
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "search-flow",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:search-flow>",
+                "artifact": {
+                  "sha256": "ff053915722bf13605b753eab70b7f85c81cbaffe871a328600e98bbd513a449",
+                  "bytes": 1205592
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 23,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.4,
+                    "maxBends": 2,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 28,
+                    "minInteriorSegmentPx": 105,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "actualReaderWidth": 960,
+                    "desiredReaderWidth": 960,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 10,
+                    "requestedTargetMet": false,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "results"
+                    },
+                    "minimumSourceTextPx": 7.4,
+                    "minimumProjectedTextPx": 7.4,
+                    "semanticTextCount": 20
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "booking-flow",
+              "receipt": {
+                "ok": true,
+                "file": "<explainer:booking-flow>",
+                "artifact": {
+                  "sha256": "f44e8011fa7be3fe99fa97823b899f129be67c22354ec29a71e67ab684edbf7f",
+                  "bytes": 1219163
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 13.4,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 10,
+                    "maxBends": 2,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 3.308,
+                    "routesOverSuggestedStretch": 1,
+                    "minSegmentPx": 22,
+                    "minInteriorSegmentPx": 26,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "t-invalid",
+                          "from": "form",
+                          "to": "form",
+                          "label": "invalid",
+                          "collectionIndex": 4,
+                          "artifactIndex": 5
+                        },
+                        "bends": 2,
+                        "stretch": 3.308
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 1219,
+                    "actualBudgetPx": 1219,
+                    "actualReaderWidth": 1249,
+                    "desiredReaderWidth": 1249,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 10,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "pending"
+                    },
+                    "minimumSourceTextPx": 10,
+                    "minimumProjectedTextPx": 10,
+                    "semanticTextCount": 25
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "1b05c7b5-5779-46f4-949b-a2aef42dbf27"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 33 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\ifm\\FoodRescueApp-main\\.archify\\explainer\\candidate.archify.md",
+        "line": 42,
+        "component": "prose",
+        "panelId": "remote-sync"
+      },
+      "evidence": {
+        "reason": "Sentence has 33 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 33,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.finalize.json",
+    "summaryReceipt": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-how-it-works.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-22T08:19:43.983Z",
+  "durationMs": 8412,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T06:35:50.364Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

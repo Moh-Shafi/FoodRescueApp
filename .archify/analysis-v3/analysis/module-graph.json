@@ -1,0 +1,897 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://local.invalid/foodrescue/FoodRescueApp-main.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 32,
+    "snapshotId": "e3496408840d309f5ebedc93314ea71890063ae460e116b9d3742d0b67b9ae93"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "eslint-config",
+      "label": "eslint.config.js",
+      "path": "",
+      "files": 1,
+      "loc": 10,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "eslint.config.js"
+      ]
+    },
+    {
+      "id": "server",
+      "label": "server",
+      "path": "server",
+      "files": 1,
+      "loc": 158,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "server/index.js"
+      ]
+    },
+    {
+      "id": "src-app",
+      "label": "src/app",
+      "path": "src/app",
+      "files": 16,
+      "loc": 3933,
+      "fanIn": 0,
+      "fanOut": 8,
+      "instability": 1,
+      "entry": [
+        "src/app/(tabs)/index.tsx",
+        "src/app/admin/index.tsx",
+        "src/app/(tabs)/_layout.tsx"
+      ]
+    },
+    {
+      "id": "src-components",
+      "label": "src/components",
+      "path": "src/components",
+      "files": 23,
+      "loc": 1690,
+      "fanIn": 1,
+      "fanOut": 5,
+      "instability": 0.833,
+      "entry": [
+        "src/components/ui/Button.tsx",
+        "src/components/ui/Card.tsx",
+        "src/components/food/foodMeta.ts"
+      ]
+    },
+    {
+      "id": "src-data",
+      "label": "src/data",
+      "path": "src/data",
+      "files": 3,
+      "loc": 369,
+      "fanIn": 3,
+      "fanOut": 1,
+      "instability": 0.25,
+      "entry": [
+        "src/data/listings.ts",
+        "src/data/couriers.ts",
+        "src/data/users.ts"
+      ]
+    },
+    {
+      "id": "src-hooks",
+      "label": "src/hooks",
+      "path": "src/hooks",
+      "files": 2,
+      "loc": 127,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "src/hooks/useResponsiveLayout.ts",
+        "src/hooks/useLocationTracking.ts"
+      ]
+    },
+    {
+      "id": "src-services",
+      "label": "src/services",
+      "path": "src/services",
+      "files": 10,
+      "loc": 1160,
+      "fanIn": 3,
+      "fanOut": 3,
+      "instability": 0.5,
+      "entry": [
+        "src/services/realtimeSync.ts",
+        "src/services/courierService.ts",
+        "src/services/offlineCache.ts"
+      ]
+    },
+    {
+      "id": "src-store",
+      "label": "src/store",
+      "path": "src/store",
+      "files": 4,
+      "loc": 364,
+      "fanIn": 3,
+      "fanOut": 4,
+      "instability": 0.571,
+      "entry": [
+        "src/store/useAppStore.ts",
+        "src/store/useAuthStore.ts",
+        "src/store/useNotificationStore.ts"
+      ]
+    },
+    {
+      "id": "src-theme",
+      "label": "src/theme",
+      "path": "src/theme",
+      "files": 1,
+      "loc": 89,
+      "fanIn": 2,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "src/theme/tokens.ts"
+      ]
+    },
+    {
+      "id": "src-types",
+      "label": "src/types",
+      "path": "src/types",
+      "files": 1,
+      "loc": 119,
+      "fanIn": 6,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "src/types/index.ts"
+      ]
+    },
+    {
+      "id": "src-utils",
+      "label": "src/utils",
+      "path": "src/utils",
+      "files": 1,
+      "loc": 38,
+      "fanIn": 4,
+      "fanOut": 1,
+      "instability": 0.2,
+      "entry": [
+        "src/utils/geo.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "eslint.config.js": "eslint-config",
+    "server/index.js": "server",
+    "src/app/(tabs)/_layout.tsx": "src-app",
+    "src/app/(tabs)/index.tsx": "src-app",
+    "src/app/(tabs)/index.web.tsx": "src-app",
+    "src/app/(tabs)/map.tsx": "src-app",
+    "src/app/(tabs)/orders.tsx": "src-app",
+    "src/app/(tabs)/profile.tsx": "src-app",
+    "src/app/_layout.tsx": "src-app",
+    "src/app/admin/_layout.tsx": "src-app",
+    "src/app/admin/activity.tsx": "src-app",
+    "src/app/admin/index.tsx": "src-app",
+    "src/app/admin/listings.tsx": "src-app",
+    "src/app/admin/new-listing.tsx": "src-app",
+    "src/app/listing/[id].tsx": "src-app",
+    "src/app/login.tsx": "src-app",
+    "src/app/notifications.tsx": "src-app",
+    "src/app/search.tsx": "src-app",
+    "src/components/Animated/AnimatedButton.tsx": "src-components",
+    "src/components/Animated/AnimatedCard.tsx": "src-components",
+    "src/components/FoodMarker.tsx": "src-components",
+    "src/components/HeaderBack.tsx": "src-components",
+    "src/components/HorizontalScroll.tsx": "src-components",
+    "src/components/ListingCard.tsx": "src-components",
+    "src/components/Milestone3DemoModal.tsx": "src-components",
+    "src/components/NetworkStatusBar.tsx": "src-components",
+    "src/components/NotificationBell.tsx": "src-components",
+    "src/components/Skeleton/ListingSkeleton.tsx": "src-components",
+    "src/components/Skeleton/SkeletonBox.tsx": "src-components",
+    "src/components/Skeleton/index.ts": "src-components",
+    "src/components/food/CategoryBar.tsx": "src-components",
+    "src/components/food/FoodCard.tsx": "src-components",
+    "src/components/food/foodMeta.ts": "src-components",
+    "src/components/ui/Avatar.tsx": "src-components",
+    "src/components/ui/Badge.tsx": "src-components",
+    "src/components/ui/Button.tsx": "src-components",
+    "src/components/ui/Card.tsx": "src-components",
+    "src/components/ui/PressableScale.tsx": "src-components",
+    "src/components/ui/SegmentedControl.tsx": "src-components",
+    "src/components/ui/StatTile.tsx": "src-components",
+    "src/components/ui/TextField.tsx": "src-components",
+    "src/data/couriers.ts": "src-data",
+    "src/data/listings.ts": "src-data",
+    "src/data/users.ts": "src-data",
+    "src/hooks/useLocationTracking.ts": "src-hooks",
+    "src/hooks/useResponsiveLayout.ts": "src-hooks",
+    "src/services/courierService.ts": "src-services",
+    "src/services/fileStorage.ts": "src-services",
+    "src/services/fileStorage.web.ts": "src-services",
+    "src/services/offlineCache.ts": "src-services",
+    "src/services/realtimeSync.ts": "src-services",
+    "src/services/remoteSync.ts": "src-services",
+    "src/services/searchPipeline.ts": "src-services",
+    "src/services/secureStore.ts": "src-services",
+    "src/services/systemNotify.ts": "src-services",
+    "src/services/systemNotify.web.ts": "src-services",
+    "src/store/useAppStore.ts": "src-store",
+    "src/store/useAuthStore.ts": "src-store",
+    "src/store/useNotificationStore.ts": "src-store",
+    "src/store/useOrderStore.ts": "src-store",
+    "src/theme/tokens.ts": "src-theme",
+    "src/types/index.ts": "src-types",
+    "src/utils/geo.ts": "src-utils"
+  },
+  "edges": [
+    {
+      "from": "src-app",
+      "to": "src-components",
+      "weight": 68,
+      "kinds": {
+        "eager": 68,
+        "static": 68
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 12,
+          "to": "src/components/food/CategoryBar.tsx"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 13,
+          "to": "src/components/food/FoodCard.tsx"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 14,
+          "to": "src/components/Skeleton/index.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 15,
+          "to": "src/components/NetworkStatusBar.tsx"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 16,
+          "to": "src/components/NotificationBell.tsx"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-data",
+      "weight": 7,
+      "kinds": {
+        "eager": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 17,
+          "to": "src/data/listings.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 15,
+          "to": "src/data/listings.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 14,
+          "to": "src/data/listings.ts"
+        },
+        {
+          "file": "src/app/(tabs)/orders.tsx",
+          "line": 19,
+          "to": "src/data/couriers.ts"
+        },
+        {
+          "file": "src/app/admin/_layout.tsx",
+          "line": 7,
+          "to": "src/data/listings.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-hooks",
+      "weight": 11,
+      "kinds": {
+        "eager": 11,
+        "static": 11
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 18,
+          "to": "src/hooks/useLocationTracking.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 19,
+          "to": "src/hooks/useResponsiveLayout.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 16,
+          "to": "src/hooks/useResponsiveLayout.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 20,
+          "to": "src/hooks/useLocationTracking.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 21,
+          "to": "src/hooks/useResponsiveLayout.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-services",
+      "weight": 17,
+      "kinds": {
+        "eager": 17,
+        "static": 17
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 20,
+          "to": "src/services/realtimeSync.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 17,
+          "to": "src/services/realtimeSync.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 22,
+          "to": "src/services/realtimeSync.ts"
+        },
+        {
+          "file": "src/app/(tabs)/orders.tsx",
+          "line": 20,
+          "to": "src/services/courierService.ts"
+        },
+        {
+          "file": "src/app/_layout.tsx",
+          "line": 8,
+          "to": "src/services/courierService.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-store",
+      "weight": 30,
+      "kinds": {
+        "eager": 30,
+        "static": 30
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 21,
+          "to": "src/store/useAppStore.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 22,
+          "to": "src/store/useAuthStore.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 18,
+          "to": "src/store/useAppStore.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 19,
+          "to": "src/store/useAuthStore.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 23,
+          "to": "src/store/useAppStore.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-theme",
+      "weight": 15,
+      "kinds": {
+        "eager": 15,
+        "static": 15
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/_layout.tsx",
+          "line": 8,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.tsx",
+          "line": 25,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/app/(tabs)/index.web.tsx",
+          "line": 22,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 26,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/app/(tabs)/orders.tsx",
+          "line": 25,
+          "to": "src/theme/tokens.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-types",
+      "weight": 7,
+      "kinds": {
+        "eager": 0,
+        "static": 7,
+        "typeOnly": 7
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/orders.tsx",
+          "line": 26,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/app/admin/activity.tsx",
+          "line": 17,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/app/admin/index.tsx",
+          "line": 22,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/app/admin/listings.tsx",
+          "line": 23,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/app/admin/new-listing.tsx",
+          "line": 23,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-app",
+      "to": "src-utils",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "src/app/(tabs)/map.tsx",
+          "line": 24,
+          "to": "src/utils/geo.ts"
+        },
+        {
+          "file": "src/app/admin/listings.tsx",
+          "line": 22,
+          "to": "src/utils/geo.ts"
+        },
+        {
+          "file": "src/app/listing/[id].tsx",
+          "line": 27,
+          "to": "src/utils/geo.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-services",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/components/Milestone3DemoModal.tsx",
+          "line": 17,
+          "to": "src/services/realtimeSync.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-store",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "src/components/Milestone3DemoModal.tsx",
+          "line": 18,
+          "to": "src/store/useAppStore.ts"
+        },
+        {
+          "file": "src/components/NetworkStatusBar.tsx",
+          "line": 13,
+          "to": "src/store/useAppStore.ts"
+        },
+        {
+          "file": "src/components/NotificationBell.tsx",
+          "line": 6,
+          "to": "src/store/useNotificationStore.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-theme",
+      "weight": 11,
+      "kinds": {
+        "eager": 11,
+        "static": 11
+      },
+      "evidence": [
+        {
+          "file": "src/components/HeaderBack.tsx",
+          "line": 10,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/components/NotificationBell.tsx",
+          "line": 7,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/components/food/CategoryBar.tsx",
+          "line": 5,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/components/food/FoodCard.tsx",
+          "line": 12,
+          "to": "src/theme/tokens.ts"
+        },
+        {
+          "file": "src/components/ui/Avatar.tsx",
+          "line": 3,
+          "to": "src/theme/tokens.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-types",
+      "weight": 3,
+      "kinds": {
+        "eager": 0,
+        "static": 3,
+        "typeOnly": 3
+      },
+      "evidence": [
+        {
+          "file": "src/components/Animated/AnimatedCard.tsx",
+          "line": 7,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/components/ListingCard.tsx",
+          "line": 8,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/components/food/FoodCard.tsx",
+          "line": 16,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-components",
+      "to": "src-utils",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "src/components/Animated/AnimatedCard.tsx",
+          "line": 6,
+          "to": "src/utils/geo.ts"
+        },
+        {
+          "file": "src/components/ListingCard.tsx",
+          "line": 7,
+          "to": "src/utils/geo.ts"
+        },
+        {
+          "file": "src/components/food/FoodCard.tsx",
+          "line": 14,
+          "to": "src/utils/geo.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-data",
+      "to": "src-types",
+      "weight": 2,
+      "kinds": {
+        "eager": 0,
+        "static": 2,
+        "typeOnly": 2
+      },
+      "evidence": [
+        {
+          "file": "src/data/couriers.ts",
+          "line": 3,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/data/listings.ts",
+          "line": 4,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-hooks",
+      "to": "src-utils",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/hooks/useLocationTracking.ts",
+          "line": 10,
+          "to": "src/utils/geo.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-services",
+      "to": "src-data",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/services/courierService.ts",
+          "line": 7,
+          "to": "src/data/couriers.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-services",
+      "to": "src-store",
+      "weight": 5,
+      "kinds": {
+        "eager": 5,
+        "static": 5
+      },
+      "evidence": [
+        {
+          "file": "src/services/courierService.ts",
+          "line": 8,
+          "to": "src/store/useNotificationStore.ts"
+        },
+        {
+          "file": "src/services/courierService.ts",
+          "line": 9,
+          "to": "src/store/useOrderStore.ts"
+        },
+        {
+          "file": "src/services/realtimeSync.ts",
+          "line": 7,
+          "to": "src/store/useAppStore.ts"
+        },
+        {
+          "file": "src/services/realtimeSync.ts",
+          "line": 8,
+          "to": "src/store/useNotificationStore.ts"
+        },
+        {
+          "file": "src/services/remoteSync.ts",
+          "line": 12,
+          "to": "src/store/useAppStore.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-services",
+      "to": "src-types",
+      "weight": 5,
+      "kinds": {
+        "eager": 0,
+        "static": 5,
+        "typeOnly": 5
+      },
+      "evidence": [
+        {
+          "file": "src/services/courierService.ts",
+          "line": 10,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/services/offlineCache.ts",
+          "line": 9,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/services/realtimeSync.ts",
+          "line": 9,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/services/remoteSync.ts",
+          "line": 14,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/services/searchPipeline.ts",
+          "line": 20,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-store",
+      "to": "src-data",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/store/useAuthStore.ts",
+          "line": 6,
+          "to": "src/data/users.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-store",
+      "to": "src-services",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/store/useNotificationStore.ts",
+          "line": 8,
+          "to": "src/services/systemNotify.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-store",
+      "to": "src-types",
+      "weight": 2,
+      "kinds": {
+        "eager": 0,
+        "static": 2,
+        "typeOnly": 2
+      },
+      "evidence": [
+        {
+          "file": "src/store/useAppStore.ts",
+          "line": 7,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        },
+        {
+          "file": "src/store/useOrderStore.ts",
+          "line": 7,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    },
+    {
+      "from": "src-store",
+      "to": "src-utils",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "src/store/useAppStore.ts",
+          "line": 6,
+          "to": "src/utils/geo.ts"
+        }
+      ]
+    },
+    {
+      "from": "src-utils",
+      "to": "src-types",
+      "weight": 1,
+      "kinds": {
+        "eager": 0,
+        "static": 1,
+        "typeOnly": 1
+      },
+      "evidence": [
+        {
+          "file": "src/utils/geo.ts",
+          "line": 4,
+          "to": "src/types/index.ts",
+          "typeOnly": true
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 162,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

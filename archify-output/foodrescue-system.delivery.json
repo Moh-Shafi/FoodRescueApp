@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2d7ca418-efd1-48a0-9ee0-f1d94453f37f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\ifm\\FoodRescueApp-main\\.archify\\architecture-ySgOD8\\candidate.json",
+  "output": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-system.html",
+  "specification": {
+    "sha256": "224c1ed99bf77def50e2dad3f4fc32b73099545af49402cec28d5d93a24d2626",
+    "bytes": 17179
+  },
+  "artifact": {
+    "sha256": "f1bdfafcd30190abbe6048ee054b7fcc6c7039099bd376f34e9aa34c7979c7fd",
+    "bytes": 1305041
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\lifecycle-booking\\candidate.json",
+    "sha256": "ff4ef05b84630da91b86fa0f3131139c1037d7cabafd45a9fe6e2cba87653e01",
+    "bytes": 4696
+  },
+  "artifact": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\lifecycle-booking\\foodrescue-booking.html",
+    "sha256": "3a19e3fc4db1e9b8f0eee6c4c2f46778041e897babfebd18e670ee1b5754aa0c",
+    "bytes": 1217232
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\ifm\\FoodRescueApp-main\\.archify\\lifecycle-booking\\foodrescue-booking.finalize.json",
+    "summaryReceipt": "D:\\ifm\\FoodRescueApp-main\\.archify\\lifecycle-booking\\foodrescue-booking.finalize-summary.json",
+    "browserCheckReceipt": "D:\\ifm\\FoodRescueApp-main\\.archify\\lifecycle-booking\\foodrescue-booking.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "19855650acdb28f32c43666e37fa89345dea28fd",
+    "count": 20
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T06:35:50.364Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 40278,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "t-invalid",
+            "from": "form",
+            "to": "form",
+            "label": "address &lt;5 → error",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 2,
+          "stretch": 5.154
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\.archify\\dataflow-search\\candidate.json",
+    "sha256": "a751b1250753cf27fbd67ccd27ed46c16bab5bcef4d7322143afeb6766648762",
+    "bytes": 5525
+  },
+  "artifact": {
+    "path": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-search-pipeline.html",
+    "sha256": "b7fa9ad788e3cc8e961c40ad9f4852f468f7ec871fa06162889a4686945dd249",
+    "bytes": 1205918
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-search-pipeline.finalize.json",
+    "summaryReceipt": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-search-pipeline.finalize-summary.json",
+    "browserCheckReceipt": "D:\\ifm\\FoodRescueApp-main\\archify-output\\foodrescue-search-pipeline.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "e93f7ac41453d1bcb8b10e3cdfa200b4f8c5984a",
+    "count": 19
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.4.0",
+    "availableVersion": "3.4.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-22T06:35:50.364Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 10721,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
